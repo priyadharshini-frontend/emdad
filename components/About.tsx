@@ -102,7 +102,7 @@ export const About = () => {
   return (
     <>
       <section id="about" className="lg:py-16  lg:px-25 p-8 ">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center justify-center gap-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center justify-center gap-5">
           <Reveal className="flex justify-center">
             <img src="/images/about.png" alt="" />
           </Reveal>

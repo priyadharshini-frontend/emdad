@@ -115,13 +115,40 @@ const ServiceCard = ({
   service,
   index,
 }: ServiceCardProps) => {
+  /* =====================================================
+     MOBILE FLIP STATE
+  ===================================================== */
+
+  const [flipped, setFlipped] = useState(false);
+
+  /* =====================================================
+     HANDLE CARD TAP
+  ===================================================== */
+
+  const handleCardClick = () => {
+    setFlipped((prev) => !prev);
+  };
+
   return (
     <Reveal delay={index * 100}>
-      <div className="group h-[220px] w-full [perspective:1200px] lg:h-64">
+      <div
+        className="
+          group
+          h-[220px]
+          w-full
+          cursor-pointer
+          [perspective:1200px]
 
-        {/* CARD */}
+          lg:h-64
+        "
+        onClick={handleCardClick}
+      >
+        {/* =================================================
+            CARD
+        ================================================= */}
+
         <div
-          className="
+          className={`
             relative
             h-full
             w-full
@@ -133,22 +160,35 @@ const ServiceCard = ({
             duration-700
             ease-out
 
-            group-hover:[transform:rotateY(180deg)]
-          "
-        >
+            /* DESKTOP HOVER */
+            lg:group-hover:[transform:rotateY(180deg)]
 
-          {/* ================= FRONT ================= */}
+            /* MOBILE TAP */
+            ${
+              flipped
+                ? "[transform:rotateY(180deg)]"
+                : ""
+            }
+          `}
+        >
+          {/* =================================================
+              FRONT
+          ================================================= */}
 
           <div
             className="
               absolute
               inset-0
+
               flex
               flex-col
               justify-center
               gap-3
+
               rounded-xl
+
               bg-[#ed5a22]
+
               p-6
 
               [backface-visibility:hidden]
@@ -159,11 +199,14 @@ const ServiceCard = ({
               lg:p-10
             "
           >
+            {/* ICON */}
+
             <div
               className="
                 transition-transform
                 duration-500
-                group-hover:scale-110
+
+                lg:group-hover:scale-110
               "
             >
               <img
@@ -173,21 +216,27 @@ const ServiceCard = ({
               />
             </div>
 
+            {/* TITLE */}
+
             <h3 className="text-[17px] font-semibold text-white">
               {service.title}
             </h3>
           </div>
 
-          {/* ================= BACK ================= */}
+          {/* =================================================
+              BACK
+          ================================================= */}
 
           <div
             className="
               absolute
               inset-0
+
               flex
               flex-col
               justify-center
               gap-3
+
               rounded-xl
 
               border-2
@@ -198,6 +247,7 @@ const ServiceCard = ({
               p-6
 
               [backface-visibility:hidden]
+
               [transform:rotateY(180deg)]
 
               shadow-lg
@@ -206,9 +256,13 @@ const ServiceCard = ({
               lg:p-10
             "
           >
+            {/* TITLE */}
+
             <h3 className="text-[17px] font-semibold text-[#ed5a22]">
               {service.title}
             </h3>
+
+            {/* DESCRIPTION */}
 
             <p className="text-[14px] leading-6 text-[#D1D5DB]">
               {service.desc}
@@ -240,13 +294,16 @@ export const Services = () => {
         xl:px-25
       "
     >
-      {/* ================= SECTION LABEL ================= */}
+      {/* =================================================
+          SECTION LABEL
+      ================================================= */}
 
       <Reveal>
         <p
           className="
             text-center
             text-[#ed5a22]
+
             uppercase
             tracking-[5px]
             text-[13px]
@@ -256,12 +313,15 @@ export const Services = () => {
         </p>
       </Reveal>
 
-      {/* ================= HEADING ================= */}
+      {/* =================================================
+          HEADING
+      ================================================= */}
 
       <Reveal delay={100}>
         <h2
           className="
             mt-4
+
             text-center
             text-[26px]
             leading-8
@@ -279,11 +339,14 @@ export const Services = () => {
         </h2>
       </Reveal>
 
-      {/* ================= SERVICE GRID ================= */}
+      {/* =================================================
+          SERVICE GRID
+      ================================================= */}
 
       <div
         className="
           mt-8
+
           grid
           grid-cols-1
           gap-6

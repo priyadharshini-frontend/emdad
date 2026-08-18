@@ -203,50 +203,6 @@ export const Location = () => {
           </p>
         </Reveal>
 
-        <Reveal
-          direction="left"
-          delay={300}
-        >
-          <a
-            href="#contact"
-            className="
-              group
-              flex
-              w-fit
-              items-center
-              gap-2
-
-              bg-[#ed5a22]
-
-              px-4
-              py-2
-
-              text-white
-
-              transition-all
-              duration-300
-
-              hover:-translate-y-0.5
-              hover:bg-[#d94f1a]
-              hover:shadow-lg
-              hover:shadow-[#ed5a22]/30
-            "
-          >
-            <span className="font-semibold uppercase">
-              View All Locations
-            </span>
-
-            <MoveRight
-              className="
-                transition-transform
-                duration-300
-
-                group-hover:translate-x-1
-              "
-            />
-          </a>
-        </Reveal>
-
       </div>
 
       {/* =================================================
